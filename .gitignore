@@ -12,8 +12,6 @@ venv/
 env/
 .venv/
 
-# Model artifacts (regenerated from notebook)
-*.pkl
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
@@ -33,9 +31,11 @@ feature_importance.png
 .DS_Store
 Thumbs.db
 
-# Temp files
+# Temp/generated files
 explore_data.py
 explore_output.txt
 nb_output*.txt
 check_results.py
 create_notebook.py
+generate_static_data.py
+static/data/
