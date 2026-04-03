@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Social Media Campaign Analytics Dashboard — Track campaign performance, platform comparison, engagement trends, sentiment analysis, and AI-powered forecasting.">
+  <title>Social Media Campaign Analytics Dashboard</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Mobile Toggle -->
+  <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle sidebar">☰</button>
+
+  <!-- ═══ Sidebar ═══ -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">📊</div>
+      <div>
+        <div class="brand-text">CampaignIQ</div>
+        <div class="brand-sub">Analytics Dashboard</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <a href="#overview" class="nav-item active" id="nav-overview">
+        <span class="nav-icon">📈</span> Dashboard
+      </a>
+      <a href="#platform" class="nav-item" id="nav-platform">
+        <span class="nav-icon">📱</span> Platform Comparison
+      </a>
+      
+      <div class="nav-section-title">Analysis</div>
+      <a href="#engagement" class="nav-item" id="nav-engagement">
+        <span class="nav-icon">💎</span> Engagement Trends
+      </a>
+      <a href="#campaigns" class="nav-item" id="nav-campaigns">
+        <span class="nav-icon">🚀</span> Campaign Performance
+      </a>
+      <a href="#sentiment" class="nav-item" id="nav-sentiment">
+        <span class="nav-icon">💬</span> Sentiment Analysis
+      </a>
+      
+      <div class="nav-section-title">Intelligence</div>
+      <a href="#forecast" class="nav-item" id="nav-forecast">
+        <span class="nav-icon">🔮</span> Forecast
+      </a>
+      <a href="#model" class="nav-item" id="nav-model">
+        <span class="nav-icon">🤖</span> Model Performance
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ═══ Main Content ═══ -->
+  <main class="main-content">
+
+    <!-- Header -->
+    <header class="dashboard-header" id="overview">
+      <div class="header-left">
+        <h1>Campaign Analytics</h1>
+        <p>Real-time insights across 5 platforms • 12,000 posts • AI-powered predictions</p>
+      </div>
+      <div class="header-right">
+        <div class="header-badge">
+          <span class="pulse"></span>
+          Live Data
+        </div>
+        <div class="header-badge" id="best-model-badge" style="background: rgba(139,92,246,0.15); color: #a78bfa; border-color: rgba(139,92,246,0.2);">
+          🏆 Loading...
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── KPI Cards ─── -->
+    <section class="kpi-grid reveal">
+      <div class="kpi-card">
+        <div class="kpi-icon">📝</div>
+        <div class="kpi-value" id="kpi-posts">0</div>
+        <div class="kpi-label">Total Posts</div>
+        <div class="kpi-sub">Across all platforms</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-value" id="kpi-engagement">0</div>
+        <div class="kpi-label">Avg Engagement Rate</div>
+        <div class="kpi-sub">Mean engagement across all posts</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">👁️</div>
+        <div class="kpi-value" id="kpi-impressions">0</div>
+        <div class="kpi-label">Total Impressions</div>
+        <div class="kpi-sub">Cumulative reach</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">❤️</div>
+        <div class="kpi-value" id="kpi-likes">0</div>
+        <div class="kpi-label">Total Likes</div>
+        <div class="kpi-sub">Engagement interactions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🚀</div>
+        <div class="kpi-value" id="kpi-campaigns">0</div>
+        <div class="kpi-label">Active Campaigns</div>
+        <div class="kpi-sub">Unique campaigns tracked</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🏢</div>
+        <div class="kpi-value" id="kpi-brands">0</div>
+        <div class="kpi-label">Brands</div>
+        <div class="kpi-sub">Organizations monitored</div>
+      </div>
+    </section>
+
+    <!-- ─── Platform Comparison ─── -->
+    <section class="section reveal" id="platform">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">📱</span> Platform Comparison</h2>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">🕸️</span> Platform Performance Radar</div>
+          <div class="chart-container">
+            <canvas id="chart-platform-radar"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">📊</span> Engagement Metrics by Platform</div>
+          <div class="chart-container">
+            <canvas id="chart-platform-engagement"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Engagement Trends ─── -->
+    <section class="section reveal" id="engagement">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">💎</span> Engagement Trends</h2>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card full-width">
+          <div class="chart-title"><span class="chart-icon">📈</span> Monthly Engagement Rate Trend</div>
+          <div class="chart-container">
+            <canvas id="chart-monthly-trends"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">🕐</span> Engagement by Hour of Day</div>
+          <div class="chart-container">
+            <canvas id="chart-hourly"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">📅</span> Engagement by Day of Week</div>
+          <div class="chart-container">
+            <canvas id="chart-daily"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Campaign Performance ─── -->
+    <section class="section reveal" id="campaigns">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">🚀</span> Campaign Performance</h2>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">🏆</span> Campaigns by Engagement Rate</div>
+          <div class="chart-container tall">
+            <canvas id="chart-campaigns"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">🎯</span> Campaign Phase Distribution</div>
+          <div class="chart-container">
+            <canvas id="chart-phases"></canvas>
+          </div>
+        </div>
+        <div class="chart-card full-width">
+          <div class="chart-title"><span class="chart-icon">🏢</span> Brand Performance — Engagement vs Sentiment</div>
+          <div class="chart-container">
+            <canvas id="chart-brands"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Sentiment Analysis ─── -->
+    <section class="section reveal" id="sentiment">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">💬</span> Sentiment Analysis</h2>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">🎭</span> Sentiment Distribution</div>
+          <div class="chart-container">
+            <canvas id="chart-sentiment"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">💫</span> Emotion Breakdown</div>
+          <div class="chart-container">
+            <canvas id="chart-emotion"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">📱</span> Sentiment by Platform</div>
+          <div class="chart-container">
+            <canvas id="chart-sentiment-platform"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">📋</span> Topic Categories</div>
+          <div class="chart-container">
+            <canvas id="chart-topic"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Forecast ─── -->
+    <section class="section reveal" id="forecast">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">🔮</span> Sentiment Forecast</h2>
+      </div>
+      <div class="forecast-grid">
+        <div class="forecast-form">
+          <div class="form-title">🎛️ Input Parameters</div>
+          <form id="forecast-form" class="form-grid">
+            <div class="form-group">
+              <label for="input-platform">Platform</label>
+              <select name="platform" id="input-platform">
+                <option value="Instagram">Instagram</option>
+                <option value="Twitter">Twitter</option>
+                <option value="Reddit">Reddit</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Facebook">Facebook</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-day">Day of Week</label>
+              <select name="day_of_week" id="input-day">
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-language">Language</label>
+              <select name="language" id="input-language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="pt">Portuguese</option>
+                <option value="ja">Japanese</option>
+                <option value="zh">Chinese</option>
+                <option value="ar">Arabic</option>
+                <option value="hi">Hindi</option>
+                <option value="ru">Russian</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-topic">Topic Category</label>
+              <select name="topic_category" id="input-topic">
+                <option value="Pricing">Pricing</option>
+                <option value="Delivery">Delivery</option>
+                <option value="Quality">Quality</option>
+                <option value="Customer Service">Customer Service</option>
+                <option value="Innovation">Innovation</option>
+                <option value="Branding">Branding</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-emotion">Emotion Type</label>
+              <select name="emotion_type" id="input-emotion">
+                <option value="Happy">Happy</option>
+                <option value="Angry">Angry</option>
+                <option value="Sad">Sad</option>
+                <option value="Confused">Confused</option>
+                <option value="Excited">Excited</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-phase">Campaign Phase</label>
+              <select name="campaign_phase" id="input-phase">
+                <option value="Pre-Launch">Pre-Launch</option>
+                <option value="Launch">Launch</option>
+                <option value="Post-Launch">Post-Launch</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-toxicity">Toxicity Score (0-1)</label>
+              <input type="number" name="toxicity_score" id="input-toxicity" value="0.1" step="0.01" min="0" max="1">
+            </div>
+            <div class="form-group">
+              <label for="input-likes">Likes Count</label>
+              <input type="number" name="likes_count" id="input-likes" value="500" min="0">
+            </div>
+            <div class="form-group">
+              <label for="input-shares">Shares Count</label>
+              <input type="number" name="shares_count" id="input-shares" value="300" min="0">
+            </div>
+            <div class="form-group">
+              <label for="input-comments">Comments Count</label>
+              <input type="number" name="comments_count" id="input-comments" value="100" min="0">
+            </div>
+            <div class="form-group">
+              <label for="input-impressions">Impressions</label>
+              <input type="number" name="impressions" id="input-impressions" value="10000" min="0">
+            </div>
+            <div class="form-group">
+              <label for="input-engagement">Engagement Rate</label>
+              <input type="number" name="engagement_rate" id="input-engagement" value="0.1" step="0.001" min="0" max="1">
+            </div>
+            <div class="form-group">
+              <label for="input-past-sentiment">Past Sentiment Avg</label>
+              <input type="number" name="user_past_sentiment_avg" id="input-past-sentiment" value="0.1" step="0.01" min="-1" max="1">
+            </div>
+            <div class="form-group">
+              <label for="input-eng-growth">Engagement Growth</label>
+              <input type="number" name="user_engagement_growth" id="input-eng-growth" value="0" step="0.01" min="-1" max="1">
+            </div>
+            <div class="form-group">
+              <label for="input-buzz">Buzz Change Rate</label>
+              <input type="number" name="buzz_change_rate" id="input-buzz" value="0" step="0.1">
+            </div>
+            <div class="form-group">
+              <label for="input-hour">Hour (0-23)</label>
+              <input type="number" name="hour" id="input-hour" value="12" min="0" max="23">
+            </div>
+            <div class="form-group">
+              <label for="input-month">Month (1-12)</label>
+              <input type="number" name="month" id="input-month" value="6" min="1" max="12">
+            </div>
+            <button type="submit" class="btn-predict">🔮 Predict Sentiment</button>
+          </form>
+        </div>
+        <div class="forecast-result">
+          <div class="result-title">🎯 Prediction Result</div>
+          <div class="prediction-display" id="prediction-display">
+            <div class="prediction-placeholder">
+              <div class="placeholder-icon">🔮</div>
+              <div>Fill in the parameters and click<br><strong>Predict Sentiment</strong> to see results</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Model Performance ─── -->
+    <section class="section reveal" id="model">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon">🤖</span> Model Performance</h2>
+      </div>
+      <div class="model-grid">
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">📋</span> Model Comparison</div>
+          <table class="model-comparison-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+              </tr>
+            </thead>
+            <tbody id="model-table-body">
+              <tr>
+                <td colspan="5" style="text-align:center; color: var(--text-muted); padding: 40px;">
+                  Loading model results...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><span class="chart-icon">🔑</span> Feature Importance</div>
+          <div class="chart-container tall">
+            <canvas id="chart-feature-importance"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 32px 0 16px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border-color); margin-top: 20px;">
+      <p>📊 Social Media Campaign Analytics Dashboard • Built with Flask, Chart.js & Machine Learning</p>
+      <p style="margin-top: 4px;">Data: 12,000 posts • 5 Platforms • 10 Brands • 23 Campaigns</p>
+    </footer>
+
+  </main>
+
+  <!-- Dashboard JS -->
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# Dependencies
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Model artifacts (regenerated from notebook)
+*.pkl
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# EDA images (regenerated from notebook)
+eda_*.png
+confusion_matrices.png
+model_comparison.png
+roc_curves.png
+feature_importance.png
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+explore_data.py
+explore_output.txt
+nb_output*.txt
+check_results.py
+create_notebook.py
